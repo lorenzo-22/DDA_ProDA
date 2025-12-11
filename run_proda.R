@@ -66,7 +66,7 @@ labels <- load_labels(labels_path)
 fit <- proDA(data, design = labels)
 
 # Run diff test
-test <- test_diff(fit, `0` - `1`)
+test <- test_diff(fit, `1` - `0`)
 test <- as.data.frame(test) %>% 
         select(c(name, diff, pval)) %>%
         rename(ID= name, effect_size = diff, P.Value = pval)
